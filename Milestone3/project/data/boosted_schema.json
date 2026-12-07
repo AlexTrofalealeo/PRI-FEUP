@@ -1,0 +1,239 @@
+{
+    "add-field-type": [
+        {
+            "name": "boosted_text",
+            "class": "solr.TextField",
+            "indexAnalyzer": {
+                "tokenizer": {
+                    "class": "solr.StandardTokenizerFactory"
+                },
+                "filters": [
+                    {"class": "solr.ASCIIFoldingFilterFactory", "preserveOriginal": true},
+                    {"class": "solr.LowerCaseFilterFactory"},
+                    {"class":"solr.EnglishMinimalStemFilterFactory"}, 
+                    {"class": "solr.StopFilterFactory", "ignoreCase": true, "words": "lang/stopwords_en.txt"}
+                ]
+            },
+            "queryAnalyzer": {
+                "tokenizer": {
+                    "class": "solr.StandardTokenizerFactory"
+                },
+                "filters": [
+                    {"class": "solr.ASCIIFoldingFilterFactory", "preserveOriginal": true},
+                    {"class": "solr.LowerCaseFilterFactory"},
+                    {"class":"solr.EnglishMinimalStemFilterFactory"}, 
+                    {"class": "solr.StopFilterFactory", "ignoreCase": true, "words": "lang/stopwords_en.txt"}
+                ]
+            }
+        }
+    ],
+    "add-field": [
+        {
+            "name": "title",
+            "type": "boosted_text",
+            "indexed": true,
+            "stored": true
+        },
+        {
+            "name": "original_language",
+            "type": "string",
+            "indexed": false,
+            "stored": true
+        },
+        {
+            "name": "release_date",
+            "type": "pdates",
+            "indexed": true,
+            "stored": true,
+            "multiValued": false
+        },
+        {
+            "name": "vote_average",
+            "type": "pdoubles",
+            "indexed": true,
+            "stored": true,
+            "multiValued": false
+        },
+        {
+            "name": "vote_count",
+            "type": "pdoubles",
+            "indexed": true,
+            "stored": true,
+            "multiValued": false
+        },
+        {
+            "name": "popularity",
+            "type": "pdoubles",
+            "indexed": true,
+            "stored": true,
+            "multiValued": false
+        },
+        {
+            "name": "overview",
+            "type": "boosted_text",
+            "indexed": true,
+            "stored": true
+        },
+        {
+            "name": "rotten_tomatoes_score",
+            "type": "pdoubles",
+            "indexed": true,
+            "stored": true,
+            "multiValued": false
+        },
+        {
+            "name": "imdb_score",
+            "type": "pdoubles",
+            "indexed": true,
+            "stored": true,
+            "multiValued": false
+        },
+        {
+            "name": "budget",
+            "type": "pints",
+            "indexed": false,
+            "stored": true,
+            "multiValued": false
+        },
+        {
+            "name": "revenue",
+            "type": "pints",
+            "indexed": false,
+            "stored": true,
+            "multiValued": false
+        },
+        {
+            "name": "movie_genres.id",
+            "type": "string",
+            "indexed": false,
+            "stored": false,
+            "multiValued": true
+        },
+        {
+            "name": "movie_genres.name",
+            "type": "string",
+            "indexed": true,
+            "stored": true,
+            "multiValued": true
+        },
+        {
+            "name": "movie_reviews.id",
+            "type": "string",
+            "indexed": false,
+            "stored": false,
+            "multiValued": true
+        },
+        {
+            "name": "movie_reviews.author",
+            "type": "boosted_text",
+            "indexed": false,
+            "stored": true,
+            "multiValued": true
+        },
+        {
+            "name": "movie_reviews.content",
+            "type": "boosted_text",
+            "indexed": true,
+            "stored": true,
+            "multiValued": true
+        },
+        {
+            "name": "movie_reviews.created_at",
+            "type": "pdates",
+            "indexed": false,
+            "stored": true,
+            "multiValued": true
+        },
+        {
+            "name": "movie_reviews.updated_at",
+            "type": "pdates",
+            "indexed": false,
+            "stored": true,
+            "multiValued": true
+        },
+        {
+            "name": "movie_reviews.url",
+            "type": "string",
+            "indexed": false,
+            "stored": true,
+            "multiValued": true
+        },
+        {
+            "name": "cast_people.people_id",
+            "type": "string",
+            "indexed": false,
+            "stored": false,
+            "multiValued": true
+        },
+        {
+            "name": "cast_people.character",
+            "type": "boosted_text",
+            "indexed": true,
+            "stored": true,
+            "multiValued": true
+        },
+        {
+            "name": "cast_people.department",
+            "type": "string",
+            "indexed": false,
+            "stored": true,
+            "multiValued": true
+        },
+        {
+            "name": "cast_people.job",
+            "type": "string",
+            "indexed": false,
+            "stored": true,
+            "multiValued": true
+        },
+        {
+            "name": "cast_people.gender",
+            "type": "string",
+            "indexed": false,
+            "stored": true,
+            "multiValued": true
+        },
+        {
+            "name": "cast_people.name",
+            "type": "boosted_text",
+            "indexed": true,
+            "stored": true,
+            "multiValued": true
+        },
+        {
+            "name": "cast_people.bio",
+            "type": "boosted_text",
+            "indexed": true,
+            "stored": true,
+            "multiValued": true
+        },
+        {
+            "name": "cast_people.birthday",
+            "type": "pdates",
+            "indexed": false,
+            "stored": true,
+            "multiValued": true
+        },
+        {
+            "name": "cast_people.place_of_birth",
+            "type": "boosted_text",
+            "indexed": false,
+            "stored": true,
+            "multiValued": true
+        },
+        {
+            "name": "cast_people.known_for_department",
+            "type": "boosted_text",
+            "indexed": false,
+            "stored": true,
+            "multiValued": true
+        },
+        {
+            "name": "cast_people.popularity",
+            "type": "pdoubles",
+            "indexed": true,
+            "stored": true,
+            "multiValued": true
+        }
+    ]
+}

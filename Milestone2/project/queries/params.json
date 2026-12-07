@@ -1,0 +1,32 @@
+{
+    "boosted": {
+        "query": "",
+        "fields": "id, title, score",
+        "params": {
+            "defType":"edismax",
+            "q.op":"OR",
+            "start": 0,
+            "rows": 20,
+            "indent": "true",
+            "qf":"overview^2 movie_reviews.content^3 cast_people.name^4 movie_genres.name^10",
+            "mm": "1<50%",
+            "pf":"overview^3 movie_reviews.content^4",
+            "ps":"2",
+            "qs":"3", 
+            "tie":"0.1",
+            "bf":"scale(rotten_tomatoes_score,0,10)^2 imdb_score^2.5 vote_average^2 scale(popularity,0,10)^1.5 recip(ms(NOW,release_date),3.16e-11,1,1)"
+        }
+    },
+    "simple": {
+        "query": "",
+        "fields": "id, title, score",
+        "params": {
+            "defType":"edismax",
+            "q.op":"OR",
+            "start": 0,
+            "rows": 20,
+            "indent": "true",
+            "qf":"title overview movie_reviews.content cast_people.name movie_genres.name"
+        }  
+    }
+}
